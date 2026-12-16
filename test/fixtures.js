@@ -13,6 +13,10 @@ module.exports = {
 		foo: { __proto__: null, b: true, c: true, d: true, e: true },
 		bar: { __proto__: null, d: true, e: true }
 	},
+	polarities: /** @type {{ foo: import('../types').FlagPolarity, bar: import('../types').FlagPolarity }} */ ({
+		foo: 'feature',
+		bar: 'restriction'
+	}),
 	conditionTables: {
 		addonsCategories: { __proto__: null, d: true, e: true },
 		moduleSyncCategories: { __proto__: null, e: true },

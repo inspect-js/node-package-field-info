@@ -9,6 +9,8 @@
 		"./makeGetCategoryFlags": "./makeGetCategoryFlags.js",
 		"./makeGetCategoryInfo": "./makeGetCategoryInfo.js",
 		"./makeGetConditionsForCategory": "./makeGetConditionsForCategory.js",
+		"./makeGetConditionsForRange": "./makeGetConditionsForRange.js",
+		"./makeGetFlagsForRange": "./makeGetFlagsForRange.js",
 		"./makeGetRange": "./makeGetRange.js",
 		"./makeGetRangePairs": "./makeGetRangePairs.js",
 		"./makeIsCategory": "./makeIsCategory.js",

@@ -28,3 +28,5 @@ export type ConditionTables<C extends string = string, V = unknown> = {
 	nullCategories: { [category in C]: V };
 	defaultOnlyCategories: { [category in C]: V };
 };
+
+export type FlagPolarity = 'feature' | 'restriction';

@@ -21,7 +21,9 @@ Each entry point is a factory: call it with a package's data, and it returns the
  - `node-package-field-info/makeIsCategory`: `(ranges) => (category) => boolean`. Returns whether a value is a known category.
  - `node-package-field-info/makeGetCategoryFlags`: `(isCategory, flagTables) => (category) => flags`. Returns an object of boolean flags (one per key in `flagTables`); throws for an unknown category.
  - `node-package-field-info/makeGetConditionsForCategory`: `(isCategory, conditionTables) => (category, moduleSystem?) => conditions`. Returns a new array of supported conditions (or `null`) for a category, optionally narrowed to `'require'`/`'import'`; throws for an unknown category. `conditionTables` is `{ addonsCategories, moduleSyncCategories, nullCategories, defaultOnlyCategories }`.
- - `node-package-field-info/makeGetCategoryInfo`: `(getConditionsForCategory, getCategoryFlags) => (category, moduleSystem?) => { conditions, flags }`. Combines the two into one lookup.
+ - `node-package-field-info/makeGetCategoryInfo`: `(getConditionsForCategory, getCategoryFlags) => (category, moduleSystem?) => { conditions, flags }`. Combines the two into one lookup. Passing `getConditionsForRange` and `getFlagsForRange` instead yields the same lookup for a range.
+ - `node-package-field-info/makeGetFlagsForRange`: `(getCategoriesForRange, getCategoryFlags, polarities) => (range) => flags`. Returns the flags that hold for *every* node version in the range (see [Ranges](#ranges)); throws for an invalid range, or one that matches no category.
+ - `node-package-field-info/makeGetConditionsForRange`: `(getCategoriesForRange, getConditionsForCategory) => (range, moduleSystem?) => conditions`. Returns the conditions supported by *every* node version in the range, or `null` (see [Ranges](#ranges)); throws for an invalid range, one that matches no category, or an invalid `moduleSystem`.
 
 The `ranges` object maps a node semver version range to a category, ordered most-recent first:
 ```js
@@ -39,6 +41,23 @@ The `flagTables` object maps a flag name to the set of categories that support i
 	bar: { __proto__: null, c: true },
 }
 ```
+
+## Ranges
+A consumer that supports a range of node versions (eg, `engines.node`) needs the behavior that is guaranteed across every version in that range, which is not necessarily that of any single category: a newer category may add one feature while removing another.
+
+`makeGetFlagsForRange` combines the flags of every category that overlaps the range, according to each flag’s polarity. `polarities` maps every flag name to one of:
+ - `'feature'`: `true` means something is allowed or supported (the permissive behavior). The combined flag is `true` only if it is `true` in *every* category; ie, the feature can be relied on across the whole range.
+ - `'restriction'`: `true` means something is rejected (the strict behavior). The combined flag is `true` if it is `true` in *any* category; ie, the restriction must be respected somewhere in the range.
+
+```js
+{
+	foo: 'feature',
+	bar: 'restriction',
+}
+```
+A flag with no valid polarity throws a `TypeError` when the range accessor is called.
+
+`makeGetConditionsForRange` returns the conditions present in every overlapping category (for the given `moduleSystem`, if any), in the order the categories list them. If any overlapping category has `null` conditions (ie, it does not support the field at all), the result is `null`: in some version in the range, no conditions are honored, because the field itself is ignored. To get the conditions that apply wherever the field *is* supported, narrow the range to exclude those versions first.
 
 ## Example
 ```js
