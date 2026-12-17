@@ -87,7 +87,7 @@ var copy = function copy(conditions) {
 	return result;
 };
 
-/** @type {import('./makeGetConditionsForCategory')} */
+/** @type {typeof import('./makeGetConditionsForCategory')} */
 module.exports = function makeGetConditionsForCategory(isCategory, tables) {
 	var addonsCategories = tables.addonsCategories;
 	var moduleSyncCategories = tables.moduleSyncCategories;

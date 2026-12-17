@@ -6,7 +6,7 @@ var intersect = require('./helpers/intersect');
 
 /** @import { Condition } from './types' */
 
-/** @type {import('./makeGetConditionsForRange')} */
+/** @type {typeof import('./makeGetConditionsForRange')} */
 module.exports = function makeGetConditionsForRange(
 	getCategoriesForRange,
 	getConditionsForCategory

@@ -3,7 +3,7 @@
 var $RangeError = require('es-errors/range');
 var entries = require('object.entries');
 
-/** @type {import('./makeGetRange')} */
+/** @type {typeof import('./makeGetRange')} */
 module.exports = function makeGetRange(ranges) {
 	var rangeEntries = entries(ranges);
 	return function getRange(category) {

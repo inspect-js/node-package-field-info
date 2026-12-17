@@ -1,6 +1,6 @@
 'use strict';
 
-/** @type {import('./makeGetCategoryInfo')} */
+/** @type {typeof import('./makeGetCategoryInfo')} */
 module.exports = function makeGetCategoryInfo(
 	getConditionsForCategory,
 	getCategoryFlags

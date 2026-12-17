@@ -2,7 +2,7 @@
 
 var entries = require('object.entries');
 
-/** @type {import('./makeGetRangePairs')} */
+/** @type {typeof import('./makeGetRangePairs')} */
 module.exports = function makeGetRangePairs(ranges) {
 	return function getRangePairs() {
 		return entries(ranges);

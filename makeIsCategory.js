@@ -4,7 +4,7 @@ var entries = require('object.entries');
 
 /** @import { Category } from './types' */
 
-/** @type {import('./makeIsCategory')} */
+/** @type {typeof import('./makeIsCategory')} */
 module.exports = function makeIsCategory(ranges) {
 	var rangeEntries = entries(ranges);
 	return /** @type {(category: unknown) => category is Category<typeof ranges>} */ (function isCategory(category) {

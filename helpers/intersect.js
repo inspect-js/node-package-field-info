@@ -1,6 +1,6 @@
 'use strict';
 
-/** @type {import('./intersect')} */
+/** @type {typeof import('./intersect')} */
 module.exports = function intersect(a, b) {
 	/** @type {(typeof a)[number][]} */
 	var result = [];

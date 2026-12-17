@@ -4,7 +4,7 @@ var $RangeError = require('es-errors/range');
 var $TypeError = require('es-errors/type');
 var entries = require('object.entries');
 
-/** @type {import('./makeGetFlagsForRange')} */
+/** @type {typeof import('./makeGetFlagsForRange')} */
 module.exports = function makeGetFlagsForRange(
 	getCategoriesForRange,
 	getCategoryFlags,

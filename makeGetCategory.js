@@ -4,7 +4,7 @@ var $RangeError = require('es-errors/range');
 var entries = require('object.entries');
 var satisfies = require('semver').satisfies;
 
-/** @type {import('./makeGetCategory')} */
+/** @type {typeof import('./makeGetCategory')} */
 module.exports = function makeGetCategory(ranges) {
 	var rangeEntries = entries(ranges);
 	return function getCategory() {
