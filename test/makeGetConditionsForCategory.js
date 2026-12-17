@@ -77,5 +77,32 @@ test('makeGetConditionsForCategory', function (t) {
 		'an addons + module-sync category in import mode drops `require`'
 	);
 
+	t.test('yields a fresh array each time', function (st) {
+		/** @type {(label: string, get: () => string[] | null) => void} */
+		var assertFresh = function (label, get) {
+			var first = get() || [];
+			var second = get() || [];
+			st.notEqual(first, second, label + ': yields a new array');
+			st.deepEqual(first, second, label + ': yields equal arrays');
+
+			var expectedLength = second.length;
+			first.length = 0;
+			st.equal((get() || []).length, expectedLength, label + ': mutating a result does not affect later results');
+		};
+
+		assertFresh('b', function () { return getConditionsForCategory('b'); });
+		assertFresh('c', function () { return getConditionsForCategory('c'); });
+		assertFresh('c in require mode', function () { return getConditionsForCategory('c', 'require'); });
+		assertFresh('c in import mode', function () { return getConditionsForCategory('c', 'import'); });
+		assertFresh('d', function () { return getConditionsForCategory('d'); });
+		assertFresh('d in require mode', function () { return getConditionsForCategory('d', 'require'); });
+		assertFresh('d in import mode', function () { return getConditionsForCategory('d', 'import'); });
+		assertFresh('e', function () { return getConditionsForCategory('e'); });
+		assertFresh('e in require mode', function () { return getConditionsForCategory('e', 'require'); });
+		assertFresh('e in import mode', function () { return getConditionsForCategory('e', 'import'); });
+
+		st.end();
+	});
+
 	t.end();
 });

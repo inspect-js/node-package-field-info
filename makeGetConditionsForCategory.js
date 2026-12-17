@@ -77,6 +77,16 @@ var withAddonsModuleSyncRequire = [
 /** @type {Condition[]} */
 var onlyDefault = ['default'];
 
+/** @type {(conditions: Condition[]) => Condition[]} */
+var copy = function copy(conditions) {
+	/** @type {Condition[]} */
+	var result = [];
+	for (var i = 0; i < conditions.length; i += 1) {
+		result[i] = conditions[i];
+	}
+	return result;
+};
+
 /** @type {import('./makeGetConditionsForCategory')} */
 module.exports = function makeGetConditionsForCategory(isCategory, tables) {
 	var addonsCategories = tables.addonsCategories;
@@ -99,7 +109,7 @@ module.exports = function makeGetConditionsForCategory(isCategory, tables) {
 		}
 
 		if (defaultOnlyCategories[category]) {
-			return onlyDefault;
+			return copy(onlyDefault);
 		}
 		if (nullCategories[category]) {
 			return null;
@@ -109,23 +119,23 @@ module.exports = function makeGetConditionsForCategory(isCategory, tables) {
 		var hasModuleSync = !!moduleSyncCategories[category];
 
 		if (hasAddons && hasModuleSync) {
-			return moduleSystem === 'import'
+			return copy(moduleSystem === 'import'
 				? withAddonsModuleSyncImport
 				: moduleSystem === 'require'
 					? withAddonsModuleSyncRequire
-					: withAddonsModuleSync;
+					: withAddonsModuleSync);
 		}
 		if (hasAddons) {
-			return moduleSystem === 'import'
+			return copy(moduleSystem === 'import'
 				? withAddonsImport
 				: moduleSystem === 'require'
 					? withAddonsRequire
-					: withAddons;
+					: withAddons);
 		}
-		return moduleSystem === 'import'
+		return copy(moduleSystem === 'import'
 			? baseImport
 			: moduleSystem === 'require'
 				? baseRequire
-				: base;
+				: base);
 	};
 };
