@@ -1,6 +1,6 @@
 {
 	"name": "node-package-field-info",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Shared core for node-exports-info and node-imports-info: maps node version ranges to feature categories and looks up per-category flags.",
 	"main": false,
 	"exports": {
